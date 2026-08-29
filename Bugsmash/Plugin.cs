@@ -8,5 +8,9 @@ namespace Bugsmash;
 public class Plugin
 {
     [Init]
-    public Plugin() => Harmony.CreateAndPatchAll(Assembly.GetExecutingAssembly(), "com.github.whatdahopper.Bugsmash");
+    public Plugin()
+    {
+        BloomPrePassRendererSO.useAsymmetricStereoBloomOffsets = true;
+        Harmony.CreateAndPatchAll(Assembly.GetExecutingAssembly(), "com.github.whatdahopper.Bugsmash");
+    }
 }
